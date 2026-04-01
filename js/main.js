@@ -54,7 +54,9 @@
 
   if (!els.days) return;   // no countdown on this page
 
-  const TARGET = new Date('2027-05-01T06:00:00').getTime();
+  // Race gun at 06:00 UTC on 1 May 2027 — adjust to the local start-city timezone
+  // before going live (e.g. '2027-05-01T06:00:00+01:00' for BST).
+  const TARGET = new Date('2027-05-01T06:00:00Z').getTime();
 
   function pad(n) {
     return String(Math.max(0, n)).padStart(2, '0');
