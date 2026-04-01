@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Templates — Team Marathon</title>
+  <meta name="description" content="Social media card templates for Team Marathon — ready-to-screenshot assets for Instagram, X, Facebook, and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <style>
+    body { background: var(--color-light); }
+
+    .social-hero {
+      background: var(--color-dark);
+      padding: 6rem 0 4rem;
+    }
+
+    .social-section { padding: 4rem 0; }
+    .social-section + .social-section { border-top: 1px solid rgba(0,0,0,0.07); }
+
+    /* Template preview grid */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .template-wrap {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .template-meta {
+      margin-top: var(--space-md);
+    }
+
+    .template-name {
+      font-weight: 700;
+      font-size: var(--text-base);
+      color: var(--color-dark);
+    }
+
+    .template-spec {
+      font-size: var(--text-xs);
+      color: var(--color-mid);
+      margin-top: var(--space-xs);
+      letter-spacing: 0.06em;
+    }
+
+    /* Social card previews at smaller scale */
+    .card-preview {
+      container-type: inline-size;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    /* 1:1 Square */
+    .preview-square { aspect-ratio: 1; }
+
+    /* 16:9 Wide */
+    .preview-wide { aspect-ratio: 16/9; }
+
+    /* 4:5 Portrait (Instagram feed) */
+    .preview-portrait { aspect-ratio: 4/5; }
+
+    /* 9:16 Story */
+    .preview-story { aspect-ratio: 9/16; }
+
+    /* Card inner layout */
+    .card-inner {
+      padding: clamp(1rem, 8cqi, 2.5rem);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-mark {
+      width: clamp(28px, 8cqi, 48px);
+      height: clamp(28px, 8cqi, 48px);
+      background: var(--color-primary);
+      border-radius: clamp(4px, 1.5cqi, 10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(0.8rem, 4cqi, 1.5rem);
+      color: #fff;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .card-name {
+      font-family: var(--font-display);
+      font-size: clamp(0.7rem, 3.5cqi, 1.25rem);
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-hl {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 12cqi, 4rem);
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: clamp(0.25rem, 2cqi, 0.75rem);
+    }
+
+    .card-sub-text {
+      font-size: clamp(0.6rem, 2.5cqi, 0.9rem);
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-hash {
+      font-size: clamp(0.55rem, 2cqi, 0.8rem);
+      color: rgba(255,255,255,0.5);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .card-date-badge {
+      font-size: clamp(0.55rem, 2cqi, 0.8rem);
+      color: var(--color-accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Stat card */
+    .card-stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 22cqi, 10rem);
+      color: var(--color-primary);
+      line-height: 0.85;
+      letter-spacing: -0.01em;
+    }
+    .card-stat-unit {
+      font-size: clamp(1rem, 8cqi, 3rem);
+      color: rgba(255,255,255,0.5);
+    }
+    .card-stat-label {
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 5cqi, 2rem);
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.04em;
+      margin-top: clamp(0.25rem, 2cqi, 0.75rem);
+    }
+
+    /* Announcement card */
+    .card-announce-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(232,93,4,0.2);
+      border: 1px solid rgba(232,93,4,0.4);
+      border-radius: 9999px;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: clamp(0.5rem, 3cqi, 1rem);
+    }
+    .card-announce-eyebrow-text {
+      font-size: clamp(0.5rem, 2cqi, 0.75rem);
+      color: var(--color-primary-light);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .card-announce-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    /* Hashtag banner */
+    .hashtag-banner {
+      background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+      border-radius: var(--radius-md);
+      padding: clamp(1rem, 5cqi, 2.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hashtag-banner-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 8cqi, 4rem);
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hashtag-banner-main {
+      color: var(--color-white);
+    }
+
+    /* Download hint */
+    .download-hint {
+      background: rgba(45,58,140,0.08);
+      border: 1px solid rgba(45,58,140,0.15);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      margin-bottom: var(--space-2xl);
+    }
+    .download-hint-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .download-hint-text { font-size: var(--text-sm); color: var(--color-mid); line-height: 1.6; }
+    .download-hint-text strong { color: var(--color-dark); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" aria-label="Team Marathon home">
+        <div class="nav-logo-mark" aria-hidden="true">TM</div>
+        <span class="nav-logo-text">Team Marathon</span>
+      </a>
+      <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" role="list">
+        <li><a href="/#how-it-works">How It Works</a></li>
+        <li><a href="/#legs">The Legs</a></li>
+        <li><a href="/#cities">Cities</a></li>
+        <li><a href="/brand/">Brand Guidelines</a></li>
+        <li class="nav-cta"><a href="/#register" class="btn btn-primary">Register Interest</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="social-hero">
+    <div class="container">
+      <span class="label" style="color:var(--color-primary)">Marketing Assets</span>
+      <h1 class="display-hero text-white mt-md" style="max-width:700px;">
+        Social<br /><span style="color:var(--color-primary)">Templates</span>
+      </h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:var(--text-lg);margin-top:1rem;max-width:560px;">
+        Ready-made card designs for Instagram, X, Facebook, LinkedIn, and Stories.
+        Screenshot or adapt for your campaign.
+      </p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container" style="padding-top:var(--space-3xl);padding-bottom:var(--space-5xl);">
+
+      <!-- Usage hint -->
+      <div class="download-hint">
+        <div class="download-hint-icon">💡</div>
+        <div class="download-hint-text">
+          <strong>How to use these templates:</strong> Right-click any card and choose
+          "Save Image As", or take a browser screenshot of the card area. In production,
+          use a headless renderer (e.g. Puppeteer or html2canvas) to generate pixel-perfect
+          exports at the exact dimensions listed. All cards use the official brand colours
+          and typography — no additional work required.
+        </div>
+      </div>
+
+      <!-- ── ANNOUNCEMENT ─────────────────────────────────── -->
+      <section class="social-section" id="announcement">
+        <h2 class="display-section mb-lg">Announcement Cards</h2>
+        <p class="text-mid mb-2xl" style="max-width:600px;">
+          Use these for race announcements, registration openings, and key updates.
+        </p>
+
+        <div class="template-grid">
+
+          <!-- 1:1 Announcement (Instagram/Facebook) -->
+          <div class="template-wrap">
+            <div class="card-preview preview-square social-card social-card-dark">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body">
+                  <div class="card-announce-eyebrow">
+                    <div class="card-announce-dot"></div>
+                    <span class="card-announce-eyebrow-text">Just Announced</span>
+                  </div>
+                  <div class="card-hl">
+                    Registration<br />Now Open
+                  </div>
+                  <div class="card-sub-text">Four runners · 26.2 miles · May 2027</div>
+                </div>
+                <div class="card-foot">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">Registration Announcement</div>
+              <div class="template-spec">1080×1080 · Instagram Feed / Facebook Post</div>
+            </div>
+          </div>
+
+          <!-- 16:9 Wide (Twitter/X, LinkedIn) -->
+          <div class="template-wrap">
+            <div class="card-preview preview-wide social-card" style="background:linear-gradient(135deg,var(--color-secondary-dark),var(--color-secondary));">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body">
+                  <div class="card-hl">Three Cities.<br />One Day.<br />May 2027.</div>
+                  <div class="card-sub-text" style="margin-top:0.5rem;">Split the Miles, Share the Win.</div>
+                </div>
+                <div class="card-foot">
+                  <span class="card-hash">#TeamMarathon #RelayRun</span>
+                  <span class="card-date-badge">teammarathon.run</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">Event Launch — Wide</div>
+              <div class="template-spec">1200×675 · X (Twitter) / LinkedIn</div>
+            </div>
+          </div>
+
+          <!-- 4:5 Portrait -->
+          <div class="template-wrap">
+            <div class="card-preview preview-portrait social-card social-card-primary">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark" style="background:rgba(0,0,0,0.25);">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body">
+                  <div class="card-hl" style="font-size:clamp(2rem,16cqi,6rem);">
+                    Split the<br />Miles.<br />Share the<br />Win.
+                  </div>
+                </div>
+                <div class="card-foot">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">Tagline — Portrait</div>
+              <div class="template-spec">1080×1350 · Instagram Portrait Feed</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── STATS ────────────────────────────────────────── -->
+      <section class="social-section" id="stats">
+        <h2 class="display-section mb-lg">Stats Cards</h2>
+        <p class="text-mid mb-2xl" style="max-width:600px;">
+          Highlight the key numbers to stop the scroll and drive curiosity.
+        </p>
+
+        <div class="template-grid">
+
+          <!-- 26.2 miles -->
+          <div class="template-wrap">
+            <div class="card-preview preview-square social-card social-card-dark">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                  <div class="card-stat-num">26<span class="card-stat-unit">.2</span></div>
+                  <div class="card-stat-label">Total Miles</div>
+                  <div class="card-sub-text" style="margin-top:1rem;">Split four ways across three cities</div>
+                </div>
+                <div class="card-foot">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">26.2 Miles Stat</div>
+              <div class="template-spec">1080×1080 · Instagram Feed</div>
+            </div>
+          </div>
+
+          <!-- 4 runners -->
+          <div class="template-wrap">
+            <div class="card-preview preview-square social-card" style="background:linear-gradient(135deg,var(--color-secondary-dark),var(--color-secondary-light));">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                  <div class="card-stat-num" style="color:var(--color-accent);">4</div>
+                  <div class="card-stat-label">Runners per Team</div>
+                  <div class="card-sub-text" style="margin-top:1rem;">One team. Four legs. One marathon.</div>
+                </div>
+                <div class="card-foot">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">4 Runners Stat</div>
+              <div class="template-spec">1080×1080 · Instagram Feed</div>
+            </div>
+          </div>
+
+          <!-- 3 cities -->
+          <div class="template-wrap">
+            <div class="card-preview preview-square social-card social-card-primary">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark" style="background:rgba(0,0,0,0.25);">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                  <div class="card-stat-num" style="color:var(--color-white);">3</div>
+                  <div class="card-stat-label" style="color:rgba(255,255,255,0.9);">Cities</div>
+                  <div class="card-sub-text" style="margin-top:1rem;">Start. Connect. Finish.</div>
+                </div>
+                <div class="card-foot">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">3 Cities Stat</div>
+              <div class="template-spec">1080×1080 · Instagram Feed</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── STORIES ───────────────────────────────────────── -->
+      <section class="social-section" id="stories">
+        <h2 class="display-section mb-lg">Story Templates</h2>
+        <p class="text-mid mb-2xl" style="max-width:600px;">
+          9:16 vertical format for Instagram Stories, TikTok, and Snapchat.
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-xl);">
+
+          <!-- Story 1 — Countdown -->
+          <div class="template-wrap">
+            <div class="card-preview preview-story social-card social-card-dark">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                  <div class="card-sub-text" style="margin-bottom:1rem;">Race Day Countdown</div>
+                  <div style="font-family:var(--font-display);font-size:clamp(3rem,18cqi,8rem);color:var(--color-primary);line-height:0.9;">365</div>
+                  <div style="font-family:var(--font-display);font-size:clamp(1rem,6cqi,2.5rem);color:rgba(255,255,255,0.6);">DAYS TO GO</div>
+                  <div class="card-sub-text" style="margin-top:1.5rem;">Split the Miles,<br />Share the Win.</div>
+                </div>
+                <div class="card-foot" style="flex-direction:column;align-items:center;gap:0.5rem;">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">Countdown Story</div>
+              <div class="template-spec">1080×1920 · Story</div>
+            </div>
+          </div>
+
+          <!-- Story 2 — Leg teaser -->
+          <div class="template-wrap">
+            <div class="card-preview preview-story social-card" style="background:linear-gradient(180deg,var(--color-secondary-dark) 0%,var(--color-dark) 100%);">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                  <div style="font-size:clamp(3rem,15cqi,6rem);margin-bottom:0.5rem;">🏃</div>
+                  <div class="card-hl" style="font-size:clamp(1.8rem,14cqi,5rem);">Which Leg<br />Are You?</div>
+                  <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:1rem;">
+                    <div style="background:rgba(232,93,4,0.2);border:1px solid rgba(232,93,4,0.4);border-radius:9999px;padding:0.35rem 0.8rem;">
+                      <span class="card-sub-text">🟠 Leg 1 — The Opener (6 mi)</span>
+                    </div>
+                    <div style="background:rgba(244,196,48,0.1);border:1px solid rgba(244,196,48,0.3);border-radius:9999px;padding:0.35rem 0.8rem;">
+                      <span class="card-sub-text" style="color:rgba(255,255,255,0.6);">🟡 Leg 2 — The Bridge (7 mi)</span>
+                    </div>
+                    <div style="background:rgba(74,93,176,0.15);border:1px solid rgba(74,93,176,0.4);border-radius:9999px;padding:0.35rem 0.8rem;">
+                      <span class="card-sub-text" style="color:rgba(255,255,255,0.6);">🔵 Leg 3 — The Grind (8 mi)</span>
+                    </div>
+                    <div style="background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.3);border-radius:9999px;padding:0.35rem 0.8rem;">
+                      <span class="card-sub-text" style="color:rgba(255,255,255,0.6);">🟢 Leg 4 — The Closer (5.2 mi)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-foot" style="flex-direction:column;align-items:center;gap:0.5rem;">
+                  <span class="card-hash">#TeamMarathon</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">Leg Picker Story</div>
+              <div class="template-spec">1080×1920 · Story</div>
+            </div>
+          </div>
+
+          <!-- Story 3 — CTA -->
+          <div class="template-wrap">
+            <div class="card-preview preview-story social-card social-card-primary">
+              <div class="card-inner">
+                <div class="card-logo-row">
+                  <div class="card-mark" style="background:rgba(0,0,0,0.25);">TM</div>
+                  <div class="card-name">Team Marathon</div>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                  <div style="font-size:clamp(3rem,15cqi,6rem);margin-bottom:0.5rem;">🏅</div>
+                  <div class="card-hl" style="font-size:clamp(2rem,16cqi,6rem);">Ready to<br />Run?</div>
+                  <div class="card-sub-text" style="margin-top:1rem;color:rgba(255,255,255,0.85);">
+                    Grab three friends and<br />register your team today.
+                  </div>
+                  <div style="margin-top:1.5rem;padding:0.5rem 1.5rem;background:rgba(0,0,0,0.25);border-radius:9999px;display:inline-block;">
+                    <span class="card-sub-text" style="color:rgba(255,255,255,0.9);">↑ Link in bio</span>
+                  </div>
+                </div>
+                <div class="card-foot" style="flex-direction:column;align-items:center;gap:0.5rem;">
+                  <span class="card-hash">#TeamMarathon #SplitTheMiles</span>
+                  <span class="card-date-badge">May 2027</span>
+                </div>
+              </div>
+            </div>
+            <div class="template-meta">
+              <div class="template-name">Register CTA Story</div>
+              <div class="template-spec">1080×1920 · Story</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── HASHTAGS ──────────────────────────────────────── -->
+      <section class="social-section" id="hashtags">
+        <h2 class="display-section mb-lg">Hashtags &amp; Copy</h2>
+        <p class="text-mid mb-2xl" style="max-width:600px;">
+          Always include the primary hashtag in every post. Use secondary hashtags to extend reach.
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl);">
+
+          <div style="background:var(--color-white);border-radius:var(--radius-lg);padding:var(--space-2xl);box-shadow:var(--shadow-sm);">
+            <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-lg);">Primary Hashtags</h3>
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-md);background:var(--color-light);border-radius:var(--radius-md);">
+                <code style="font-size:var(--text-lg);font-weight:700;color:var(--color-primary);">#TeamMarathon</code>
+                <span style="font-size:var(--text-xs);color:var(--color-mid);text-transform:uppercase;letter-spacing:0.08em;">Always use</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-md);background:var(--color-light);border-radius:var(--radius-md);">
+                <code style="font-size:var(--text-lg);font-weight:700;color:var(--color-secondary);">#SplitTheMiles</code>
+                <span style="font-size:var(--text-xs);color:var(--color-mid);text-transform:uppercase;letter-spacing:0.08em;">Campaign tag</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-md);background:var(--color-light);border-radius:var(--radius-md);">
+                <code style="font-size:var(--text-lg);font-weight:700;color:var(--color-accent-dark);">#ShareTheWin</code>
+                <span style="font-size:var(--text-xs);color:var(--color-mid);text-transform:uppercase;letter-spacing:0.08em;">Tagline tag</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--color-white);border-radius:var(--radius-lg);padding:var(--space-2xl);box-shadow:var(--shadow-sm);">
+            <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-lg);">Secondary Hashtags</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);">
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#RelayMarathon</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#RunningTeam</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#RelayRun</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#MarathonRelay</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#RunTogether</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#TeamSport</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#Running</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#Marathon</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#RaceDay</span>
+              <span style="padding:0.4rem 0.9rem;background:var(--color-light);border-radius:9999px;font-size:var(--text-sm);color:var(--color-mid);font-weight:600;">#May2027</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Caption templates -->
+        <div style="background:var(--color-white);border-radius:var(--radius-lg);padding:var(--space-2xl);box-shadow:var(--shadow-sm);margin-top:var(--space-xl);">
+          <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-lg);">Caption Templates</h3>
+          <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
+
+            <div style="padding:var(--space-lg);background:var(--color-light);border-radius:var(--radius-md);border-left:4px solid var(--color-primary);">
+              <div style="font-size:var(--text-xs);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--space-sm);">Registration Open</div>
+              <p style="font-size:var(--text-base);line-height:1.7;color:var(--color-dark);">
+                🏃 We're going the distance — together. Team Marathon 2027 is officially open for registration.
+                Four runners. 26.2 miles. Three cities. One epic day in May 2027.
+                Who's on your team? 👇<br /><br />
+                #TeamMarathon #SplitTheMiles #RelayMarathon #May2027
+              </p>
+            </div>
+
+            <div style="padding:var(--space-lg);background:var(--color-light);border-radius:var(--radius-md);border-left:4px solid var(--color-secondary);">
+              <div style="font-size:var(--text-xs);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-secondary);margin-bottom:var(--space-sm);">Leg Highlight</div>
+              <p style="font-size:var(--text-base);line-height:1.7;color:var(--color-dark);">
+                🗺️ 7 miles through open countryside and iconic landmarks — Leg Two of #TeamMarathon
+                is The Bridge. Are you the connector your team needs?
+                Register at the link in bio. May 2027.<br /><br />
+                #SplitTheMiles #RelayRun #RunningTeam
+              </p>
+            </div>
+
+            <div style="padding:var(--space-lg);background:var(--color-light);border-radius:var(--radius-md);border-left:4px solid var(--color-accent-dark);">
+              <div style="font-size:var(--text-xs);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent-dark);margin-bottom:var(--space-sm);">Countdown</div>
+              <p style="font-size:var(--text-base);line-height:1.7;color:var(--color-dark);">
+                ⏱️ The countdown is on. [X] days until Team Marathon 2027 — the relay
+                marathon where four friends split 26.2 miles across three incredible cities.
+                Split the Miles, Share the Win. 🏅<br /><br />
+                #TeamMarathon #ShareTheWin #Marathon #May2027
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2027 Team Marathon. All rights reserved.</p>
+        <p class="footer-tagline">Split the Miles, Share the Win.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

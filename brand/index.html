@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Guidelines — Team Marathon</title>
+  <meta name="description" content="Official brand guidelines for Team Marathon — colours, typography, logo usage, and tone of voice." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <style>
+    /* Brand page extras */
+    body { background: var(--color-light); }
+
+    .brand-hero {
+      background: var(--color-dark);
+      padding: 6rem 0 4rem;
+    }
+
+    .brand-section {
+      padding: 4rem 0;
+    }
+
+    .brand-section + .brand-section {
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .brand-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-card + .brand-card {
+      margin-top: var(--space-lg);
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .logo-example {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .logo-example-bg {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-example-label {
+      background: var(--color-white);
+      padding: var(--space-md);
+      font-size: var(--text-xs);
+      color: var(--color-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .logo-mark-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--color-white);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .logo-tagline-sm {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr 1fr;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .color-row:last-child { border-bottom: none; }
+
+    .color-chip {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .color-name { font-weight: 700; font-size: var(--text-base); }
+    .color-hex, .color-rgb {
+      font-size: var(--text-sm);
+      color: var(--color-mid);
+      font-family: monospace;
+    }
+
+    .usage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+
+    .usage-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-light);
+      font-size: var(--text-xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-mid);
+      border-bottom: 2px solid rgba(0,0,0,0.08);
+    }
+
+    .usage-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      vertical-align: top;
+    }
+
+    .tone-card {
+      padding: var(--space-xl);
+      border-radius: var(--radius-md);
+      background: var(--color-light);
+      border-left: 4px solid;
+    }
+
+    .tone-card.do   { border-color: #27AE60; }
+    .tone-card.dont { border-color: #E74C3C; }
+
+    .tone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+    }
+
+    .tone-badge.do   { color: #27AE60; }
+    .tone-badge.dont { color: #E74C3C; }
+
+    .tone-examples { display: grid; gap: var(--space-sm); }
+
+    .tone-example {
+      font-size: var(--text-base);
+      color: var(--color-dark);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+      font-style: italic;
+    }
+
+    .spacing-scale {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .spacing-item { text-align: center; }
+
+    .spacing-box {
+      background: var(--color-primary);
+      opacity: 0.3;
+      border-radius: 4px;
+      margin: 0 auto var(--space-sm);
+    }
+
+    .spacing-label {
+      font-size: var(--text-xs);
+      color: var(--color-mid);
+      font-family: monospace;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .icon-item {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      background: var(--color-light);
+      border-radius: var(--radius-md);
+      font-size: 2rem;
+    }
+
+    .icon-item-label {
+      font-size: var(--text-xs);
+      color: var(--color-mid);
+      margin-top: var(--space-sm);
+    }
+
+    /* sidebar nav */
+    .brand-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+
+    .brand-sidebar {
+      position: sticky;
+      top: 5rem;
+    }
+
+    .brand-nav {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-nav-title {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-mid);
+      margin-bottom: var(--space-md);
+    }
+
+    .brand-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .brand-nav-links a {
+      font-size: var(--text-sm);
+      color: var(--color-mid);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: color var(--transition-fast);
+    }
+
+    .brand-nav-links a:hover { color: var(--color-primary); }
+
+    @media (max-width: 768px) {
+      .brand-layout {
+        grid-template-columns: 1fr;
+      }
+      .brand-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" aria-label="Team Marathon home">
+        <div class="nav-logo-mark" aria-hidden="true">TM</div>
+        <span class="nav-logo-text">Team Marathon</span>
+      </a>
+      <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" role="list">
+        <li><a href="/#how-it-works">How It Works</a></li>
+        <li><a href="/#legs">The Legs</a></li>
+        <li><a href="/#cities">Cities</a></li>
+        <li><a href="social/">Social Templates</a></li>
+        <li class="nav-cta"><a href="/#register" class="btn btn-primary">Register Interest</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="brand-hero">
+    <div class="container">
+      <span class="label" style="color:var(--color-primary)">Brand Identity</span>
+      <h1 class="display-hero text-white mt-md" style="max-width:700px">
+        Brand<br /><span style="color:var(--color-primary)">Guidelines</span>
+      </h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:var(--text-lg);margin-top:1rem;max-width:560px;">
+        The visual and verbal identity of Team Marathon. Use these guidelines
+        to ensure every touchpoint is consistent, confident, and on-brand.
+      </p>
+      <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+        <a href="#logo"        class="btn btn-primary">Logo</a>
+        <a href="#colour"      class="btn btn-secondary">Colour</a>
+        <a href="#typography"  class="btn btn-secondary">Typography</a>
+        <a href="#tone"        class="btn btn-secondary">Tone of Voice</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container" style="padding-top:var(--space-3xl);padding-bottom:var(--space-5xl);">
+      <div class="brand-layout">
+
+        <!-- SIDEBAR NAV -->
+        <aside class="brand-sidebar">
+          <nav class="brand-nav" aria-label="Brand guidelines sections">
+            <div class="brand-nav-title">On This Page</div>
+            <div class="brand-nav-links">
+              <a href="#logo">1. Logo</a>
+              <a href="#colour">2. Colour</a>
+              <a href="#typography">3. Typography</a>
+              <a href="#spacing">4. Spacing</a>
+              <a href="#iconography">5. Iconography</a>
+              <a href="#tone">6. Tone of Voice</a>
+              <a href="#usage">7. Usage Rules</a>
+            </div>
+          </nav>
+          <div style="margin-top:var(--space-lg);">
+            <a href="social/" class="btn btn-outline-primary" style="width:100%;justify-content:center;">
+              Social Templates →
+            </a>
+          </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <div>
+
+          <!-- ─── LOGO ─────────────────────────────────────── -->
+          <section class="brand-section" id="logo">
+            <h2 class="display-section mb-xl">1. Logo</h2>
+
+            <div class="brand-card">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-md);">Primary Logo</h3>
+              <p style="color:var(--color-mid);margin-bottom:var(--space-xl);">
+                The Team Marathon logo consists of the logomark (TM monogram in a rounded rectangle)
+                paired with the wordmark. Always use the lockup together unless space constraints require
+                the standalone mark.
+              </p>
+
+              <div class="logo-grid">
+                <!-- On light -->
+                <div class="logo-example">
+                  <div class="logo-example-bg" style="background:var(--color-white);">
+                    <div class="logo-lockup">
+                      <div class="logo-mark-lg" style="background:var(--color-primary);">TM</div>
+                      <div>
+                        <div class="logo-wordmark" style="color:var(--color-dark);">Team Marathon</div>
+                        <div class="logo-tagline-sm" style="color:var(--color-dark);">Split the Miles, Share the Win.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="logo-example-label">On White</div>
+                </div>
+
+                <!-- On dark -->
+                <div class="logo-example">
+                  <div class="logo-example-bg" style="background:var(--color-dark);">
+                    <div class="logo-lockup">
+                      <div class="logo-mark-lg" style="background:var(--color-primary);">TM</div>
+                      <div>
+                        <div class="logo-wordmark" style="color:var(--color-white);">Team Marathon</div>
+                        <div class="logo-tagline-sm" style="color:rgba(255,255,255,0.5);">Split the Miles, Share the Win.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="logo-example-label">On Dark</div>
+                </div>
+
+                <!-- On primary -->
+                <div class="logo-example">
+                  <div class="logo-example-bg" style="background:var(--color-primary);">
+                    <div class="logo-lockup">
+                      <div class="logo-mark-lg" style="background:rgba(0,0,0,0.25);">TM</div>
+                      <div>
+                        <div class="logo-wordmark" style="color:var(--color-white);">Team Marathon</div>
+                        <div class="logo-tagline-sm" style="color:rgba(255,255,255,0.7);">Split the Miles, Share the Win.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="logo-example-label">On Brand Orange</div>
+                </div>
+
+                <!-- Mark only -->
+                <div class="logo-example">
+                  <div class="logo-example-bg" style="background:var(--color-light);">
+                    <div class="logo-mark-lg" style="width:72px;height:72px;font-size:2.5rem;border-radius:16px;">TM</div>
+                  </div>
+                  <div class="logo-example-label">Mark Only</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="brand-card">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-md);">Clear Space</h3>
+              <p style="color:var(--color-mid);">
+                Maintain clear space around the logo equal to the height of the "TM" logomark.
+                Never crowd the logo with other elements, text, or imagery.
+              </p>
+            </div>
+          </section>
+
+          <!-- ─── COLOUR ────────────────────────────────────── -->
+          <section class="brand-section" id="colour">
+            <h2 class="display-section mb-xl">2. Colour</h2>
+
+            <div class="brand-card">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-xl);">Primary Palette</h3>
+
+              <div class="color-row">
+                <div class="color-chip" style="background:#E85D04;"></div>
+                <div>
+                  <div class="color-name">Spark Orange</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-mid);">Primary Brand Colour</div>
+                </div>
+                <div class="color-hex">#E85D04</div>
+                <div class="color-rgb">rgb(232, 93, 4)</div>
+              </div>
+
+              <div class="color-row">
+                <div class="color-chip" style="background:#2D3A8C;"></div>
+                <div>
+                  <div class="color-name">Relay Blue</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-mid);">Secondary Brand Colour</div>
+                </div>
+                <div class="color-hex">#2D3A8C</div>
+                <div class="color-rgb">rgb(45, 58, 140)</div>
+              </div>
+
+              <div class="color-row">
+                <div class="color-chip" style="background:#F4C430;"></div>
+                <div>
+                  <div class="color-name">Finish Gold</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-mid);">Accent Colour</div>
+                </div>
+                <div class="color-hex">#F4C430</div>
+                <div class="color-rgb">rgb(244, 196, 48)</div>
+              </div>
+
+              <div class="color-row">
+                <div class="color-chip" style="background:#1A1A2E;border:1px solid rgba(0,0,0,0.12);"></div>
+                <div>
+                  <div class="color-name">Deep Night</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-mid);">Dark Background</div>
+                </div>
+                <div class="color-hex">#1A1A2E</div>
+                <div class="color-rgb">rgb(26, 26, 46)</div>
+              </div>
+
+              <div class="color-row">
+                <div class="color-chip" style="background:#F4F4F8;border:1px solid rgba(0,0,0,0.08);"></div>
+                <div>
+                  <div class="color-name">Off White</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-mid);">Light Background</div>
+                </div>
+                <div class="color-hex">#F4F4F8</div>
+                <div class="color-rgb">rgb(244, 244, 248)</div>
+              </div>
+            </div>
+
+            <div class="brand-card mt-lg">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-lg);">Colour Usage</h3>
+              <table class="usage-table">
+                <thead>
+                  <tr>
+                    <th>Colour</th>
+                    <th>Primary Use</th>
+                    <th>Avoid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Spark Orange</strong></td>
+                    <td>CTAs, highlights, logomark, key numbers, headings on dark backgrounds</td>
+                    <td>Body text on white; small text below 14px</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Relay Blue</strong></td>
+                    <td>Supporting sections, gradient backgrounds, secondary buttons</td>
+                    <td>Primary CTA colour; never as the only brand colour</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Finish Gold</strong></td>
+                    <td>Accent text, highlights, celebration moments, dates</td>
+                    <td>Large background fills; text on white backgrounds</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Deep Night</strong></td>
+                    <td>Hero/dark section backgrounds, footers</td>
+                    <td>Body text on coloured backgrounds</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── TYPOGRAPHY ────────────────────────────────── -->
+          <section class="brand-section" id="typography">
+            <h2 class="display-section mb-xl">3. Typography</h2>
+
+            <div class="type-specimen brand-card">
+              <div class="type-meta">Display / Headings — Bebas Neue · All Caps · Web: Google Fonts</div>
+              <div style="font-family:var(--font-display);font-size:clamp(2rem,5vw,4rem);line-height:1;letter-spacing:0.03em;color:var(--color-dark);">
+                Split the Miles,<br />Share the Win.
+              </div>
+              <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--color-primary);margin-top:0.5rem;letter-spacing:0.05em;">
+                TEAM MARATHON — MAY 2027
+              </div>
+            </div>
+
+            <div class="type-specimen brand-card mt-lg">
+              <div class="type-meta">Body — Inter · Regular 400 / Semi-Bold 600 / Bold 700</div>
+              <p style="font-family:var(--font-body);font-size:1.125rem;color:var(--color-dark);line-height:1.7;max-width:640px;">
+                Team Marathon is the relay marathon where four runners split 26.2 miles across
+                three cities in a single epic day. Whether you're a seasoned marathoner or a
+                first-timer, there's a leg for you.
+              </p>
+              <p style="font-family:var(--font-body);font-size:0.875rem;color:var(--color-mid);line-height:1.7;margin-top:1rem;">
+                <strong>Labels &amp; captions</strong> — SMALL CAPS, 700 WEIGHT, 0.12em LETTER-SPACING
+              </p>
+            </div>
+
+            <div class="brand-card mt-lg">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-lg);">Type Scale</h3>
+              <table class="usage-table">
+                <thead>
+                  <tr><th>Name</th><th>Size</th><th>Font</th><th>Weight</th><th>Use</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Hero</td>      <td>clamp(48px→72px)</td><td>Bebas Neue</td><td>400</td><td>Page hero titles</td></tr>
+                  <tr><td>Section</td>   <td>clamp(30px→48px)</td><td>Bebas Neue</td><td>400</td><td>Section headings</td></tr>
+                  <tr><td>Card H3</td>   <td>24px</td>           <td>Bebas Neue</td><td>400</td><td>Card &amp; component titles</td></tr>
+                  <tr><td>Body LG</td>   <td>18px</td>           <td>Inter</td>     <td>400</td><td>Lead paragraphs</td></tr>
+                  <tr><td>Body</td>      <td>16px</td>           <td>Inter</td>     <td>400</td><td>General body copy</td></tr>
+                  <tr><td>Small</td>     <td>14px</td>           <td>Inter</td>     <td>400</td><td>Captions, meta</td></tr>
+                  <tr><td>Label</td>     <td>12px</td>           <td>Inter</td>     <td>700</td><td>Tags, eyebrows</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── SPACING ───────────────────────────────────── -->
+          <section class="brand-section" id="spacing">
+            <h2 class="display-section mb-xl">4. Spacing</h2>
+            <div class="brand-card">
+              <p style="color:var(--color-mid);margin-bottom:var(--space-xl);">
+                All spacing follows a base-8 scale. Use CSS custom properties
+                (<code style="background:var(--color-light);padding:0.1em 0.4em;border-radius:4px;">--space-*</code>)
+                to stay consistent.
+              </p>
+              <div class="spacing-scale">
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:4px;height:4px;"></div>
+                  <div class="spacing-label">xs · 4px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:8px;height:8px;"></div>
+                  <div class="spacing-label">sm · 8px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:16px;height:16px;"></div>
+                  <div class="spacing-label">md · 16px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:24px;height:24px;"></div>
+                  <div class="spacing-label">lg · 24px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:32px;height:32px;"></div>
+                  <div class="spacing-label">xl · 32px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:48px;height:48px;"></div>
+                  <div class="spacing-label">2xl · 48px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:64px;height:64px;"></div>
+                  <div class="spacing-label">3xl · 64px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:96px;height:96px;"></div>
+                  <div class="spacing-label">4xl · 96px</div>
+                </div>
+                <div class="spacing-item">
+                  <div class="spacing-box" style="width:128px;height:128px;"></div>
+                  <div class="spacing-label">5xl · 128px</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── ICONOGRAPHY ───────────────────────────────── -->
+          <section class="brand-section" id="iconography">
+            <h2 class="display-section mb-xl">5. Iconography</h2>
+            <div class="brand-card">
+              <p style="color:var(--color-mid);margin-bottom:var(--space-xl);">
+                Team Marathon uses emoji-style icons for warmth and accessibility.
+                These approved icons represent the key concepts of the event.
+              </p>
+              <div class="icon-grid">
+                <div class="icon-item">🏃<div class="icon-item-label">Running</div></div>
+                <div class="icon-item">🏃‍♀️<div class="icon-item-label">Running (F)</div></div>
+                <div class="icon-item">🏅<div class="icon-item-label">Medal</div></div>
+                <div class="icon-item">🤝<div class="icon-item-label">Handover</div></div>
+                <div class="icon-item">🗺️<div class="icon-item-label">Route</div></div>
+                <div class="icon-item">🌆<div class="icon-item-label">City</div></div>
+                <div class="icon-item">🏁<div class="icon-item-label">Finish</div></div>
+                <div class="icon-item">⏱️<div class="icon-item-label">Timing</div></div>
+                <div class="icon-item">👥<div class="icon-item-label">Team</div></div>
+                <div class="icon-item">📍<div class="icon-item-label">Location</div></div>
+                <div class="icon-item">🌅<div class="icon-item-label">Race Dawn</div></div>
+                <div class="icon-item">🎉<div class="icon-item-label">Celebrate</div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── TONE OF VOICE ─────────────────────────────── -->
+          <section class="brand-section" id="tone">
+            <h2 class="display-section mb-xl">6. Tone of Voice</h2>
+
+            <div class="brand-card">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-md);">Brand Personality</h3>
+              <p style="color:var(--color-mid);margin-bottom:var(--space-xl);">
+                Team Marathon is <strong>energetic, inclusive, and celebratory</strong>.
+                We celebrate effort over pace, teamwork over individual achievement,
+                and the joy of running — however you do it.
+              </p>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                <div>
+                  <h4 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-md);">We Are</h4>
+                  <ul style="display:flex;flex-direction:column;gap:var(--space-sm);color:var(--color-dark);">
+                    <li>✅ &nbsp; <strong>Energetic</strong> — full of forward motion</li>
+                    <li>✅ &nbsp; <strong>Inclusive</strong> — for every runner, every body</li>
+                    <li>✅ &nbsp; <strong>Celebratory</strong> — victories large and small</li>
+                    <li>✅ &nbsp; <strong>Bold</strong> — we make big claims confidently</li>
+                    <li>✅ &nbsp; <strong>Warm</strong> — human, never corporate</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-md);">We're Not</h4>
+                  <ul style="display:flex;flex-direction:column;gap:var(--space-sm);color:var(--color-dark);">
+                    <li>❌ &nbsp; Elitist or exclusionary</li>
+                    <li>❌ &nbsp; Corporate or stiff</li>
+                    <li>❌ &nbsp; Overly technical or jargon-heavy</li>
+                    <li>❌ &nbsp; Aggressive or intimidating</li>
+                    <li>❌ &nbsp; Passive or vague</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-top:var(--space-lg);">
+              <div class="tone-card do">
+                <div class="tone-badge do">✅ Do Say</div>
+                <div class="tone-examples">
+                  <div class="tone-example">"Split the miles. Share the win."</div>
+                  <div class="tone-example">"You don't have to run the whole thing — that's the point."</div>
+                  <div class="tone-example">"26.2 miles, four friends, one incredible day."</div>
+                  <div class="tone-example">"Every relay needs a closer. Is that you?"</div>
+                </div>
+              </div>
+              <div class="tone-card dont">
+                <div class="tone-badge dont">❌ Don't Say</div>
+                <div class="tone-examples">
+                  <div class="tone-example">"Participants must achieve a qualifying time."</div>
+                  <div class="tone-example">"This event is designed for elite-level athletes."</div>
+                  <div class="tone-example">"Running legs are assigned by performance tier."</div>
+                  <div class="tone-example">"Failure to complete leg voids team result."</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── USAGE RULES ────────────────────────────────── -->
+          <section class="brand-section" id="usage">
+            <h2 class="display-section mb-xl">7. Usage Rules</h2>
+            <div class="brand-card">
+              <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--space-lg);">Logo Do's &amp; Don'ts</h3>
+              <table class="usage-table">
+                <thead>
+                  <tr><th>✅ Do</th><th>❌ Don't</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Use approved logo files in SVG or PNG format</td>
+                    <td>Recreate the logo from scratch in other tools</td>
+                  </tr>
+                  <tr>
+                    <td>Maintain clear space equal to the logomark height</td>
+                    <td>Crowd the logo with text or other graphics</td>
+                  </tr>
+                  <tr>
+                    <td>Use on white, dark, or Spark Orange backgrounds</td>
+                    <td>Place on busy photographs without a solid overlay</td>
+                  </tr>
+                  <tr>
+                    <td>Scale proportionally using corners</td>
+                    <td>Stretch, skew, or distort the logo</td>
+                  </tr>
+                  <tr>
+                    <td>Use the dark version on light backgrounds</td>
+                    <td>Change the brand colours of the logomark</td>
+                  </tr>
+                  <tr>
+                    <td>Use the white version on dark/orange backgrounds</td>
+                    <td>Apply drop shadows or other effects to the logo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div><!-- /content -->
+      </div><!-- /layout -->
+    </div><!-- /container -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2027 Team Marathon. All rights reserved.</p>
+        <p class="footer-tagline">Split the Miles, Share the Win.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

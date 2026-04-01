@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Marathon — Split the Miles, Share the Win.</title>
+  <meta name="description" content="Team Marathon is the relay marathon where four runners split 26.2 miles. Three cities, one day, May 2027." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Team Marathon — Split the Miles, Share the Win." />
+  <meta property="og:description" content="The relay marathon where four runners split 26.2 miles. Three cities, one day, May 2027." />
+  <meta property="og:image"       content="social/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Team Marathon" />
+  <meta name="twitter:description" content="Split the Miles, Share the Win. May 2027." />
+
+  <!-- Brand fonts via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* Page-specific tweaks */
+    .register-msg {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      padding: 0.5rem 1.25rem;
+      display: inline-block;
+    }
+    .register-msg--success { background: rgba(255,255,255,0.2); color: #fff; }
+    .register-msg--error   { background: rgba(255,0,0,0.2);     color: #fcc; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" aria-label="Team Marathon home">
+        <div class="nav-logo-mark" aria-hidden="true">TM</div>
+        <span class="nav-logo-text">Team Marathon</span>
+      </a>
+
+      <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#legs">The Legs</a></li>
+        <li><a href="#cities">Cities</a></li>
+        <li><a href="#race-day">Race Day</a></li>
+        <li class="nav-cta"><a href="#register" class="btn btn-primary">Register Interest</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <header class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-track-lines" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-eyebrow animate-fade-up">
+          <div class="hero-dot" aria-hidden="true"></div>
+          <span class="label">May 2027 &nbsp;·&nbsp; Three Cities, One Day</span>
+        </div>
+
+        <h1 class="display-hero hero-title animate-fade-up delay-1">
+          Split the<br />
+          <span class="accent">Miles.</span><br />
+          Share the<br />
+          Win.
+        </h1>
+
+        <p class="hero-tagline animate-fade-up delay-2">
+          Team Marathon — the relay marathon where <strong>four runners</strong><br />
+          divide 26.2 miles across three cities in a single epic day.
+        </p>
+
+        <div class="hero-actions animate-fade-up delay-3">
+          <a href="#register" class="btn btn-primary">Register Your Team</a>
+          <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-wrap animate-fade-up delay-4" aria-label="Countdown to race day">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">--</span>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">--</span>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-minutes">--</span>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-seconds">--</span>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+
+        <!-- Key stats -->
+        <div class="hero-stats" aria-label="Event highlights">
+          <div class="hero-stat">
+            <div class="hero-stat-value">26<span class="unit">.2</span></div>
+            <div class="hero-stat-label">Total Miles</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">4</div>
+            <div class="hero-stat-label">Runners per Team</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">3</div>
+            <div class="hero-stat-label">Cities</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">1</div>
+            <div class="hero-stat-label">Day</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HOW IT WORKS
+       ============================================================ -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <header class="section-header">
+        <span class="label section-eyebrow">The Format</span>
+        <h2 class="display-section section-title">How It Works</h2>
+        <p class="section-subtitle">
+          Four runners. One baton. A full marathon distance shared across three iconic cities.
+          Each runner owns their leg — together you own the finish line.
+        </p>
+      </header>
+
+      <div class="grid-4">
+        <article class="step-card">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div class="step-icon" aria-hidden="true">👥</div>
+          <h3 class="step-title">Build Your Team</h3>
+          <p class="step-desc">
+            Assemble four runners of any ability level. You could be colleagues,
+            friends, or family — just four people ready to share the miles.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number" aria-hidden="true">02</div>
+          <div class="step-icon" aria-hidden="true">🗺️</div>
+          <h3 class="step-title">Choose Your Legs</h3>
+          <p class="step-desc">
+            Each runner selects a leg of the relay that suits their pace and fitness.
+            Legs range from ~5 to ~9 miles so everyone can contribute at their best.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number" aria-hidden="true">03</div>
+          <div class="step-icon" aria-hidden="true">🏃</div>
+          <h3 class="step-title">Run Your Leg</h3>
+          <p class="step-desc">
+            On race day, each runner completes their leg and passes the baton in a
+            designated handover zone. Marshals and supporters guide every step.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number" aria-hidden="true">04</div>
+          <div class="step-icon" aria-hidden="true">🏅</div>
+          <h3 class="step-title">Cross Together</h3>
+          <p class="step-desc">
+            The final runner crosses the finish line carrying the team. All four
+            athletes collect their medals together — because you earned it together.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       THE LEGS
+       ============================================================ -->
+  <section class="section legs" id="legs">
+    <div class="container">
+      <header class="section-header">
+        <span class="label section-eyebrow" style="color:var(--color-primary-light)">The Route</span>
+        <h2 class="display-section section-title text-white">The Four Legs</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.6)">
+          26.2 miles broken into four distinct legs, each with its own character,
+          scenery, and challenge. Find the leg that fits you.
+        </p>
+      </header>
+
+      <div class="leg-grid">
+
+        <article class="leg-card" style="--leg-color: #E85D04;">
+          <div class="leg-number" aria-hidden="true">01</div>
+          <div class="leg-runner" aria-hidden="true">🏃</div>
+          <div class="leg-distance">6<span class="unit"> mi</span></div>
+          <div class="leg-label">Leg One — The Opener</div>
+          <div class="pace-bar-wrap" aria-hidden="true">
+            <div class="pace-bar" data-width="50%"></div>
+          </div>
+          <p class="leg-desc">
+            A fast, flat city-centre start. Set the tone for the team with a
+            confident opening leg through the first city's streets.
+          </p>
+        </article>
+
+        <article class="leg-card" style="--leg-color: #F4C430;">
+          <div class="leg-number" aria-hidden="true">02</div>
+          <div class="leg-runner" aria-hidden="true">🏃‍♀️</div>
+          <div class="leg-distance">7<span class="unit"> mi</span></div>
+          <div class="leg-label">Leg Two — The Bridge</div>
+          <div class="pace-bar-wrap" aria-hidden="true">
+            <div class="pace-bar" data-width="58%" style="background: linear-gradient(to right, #F4C430, #FFD966)"></div>
+          </div>
+          <p class="leg-desc">
+            Connecting cities one and two, Leg Two crosses open countryside
+            and iconic landmarks. A scenic mid-race challenge.
+          </p>
+        </article>
+
+        <article class="leg-card" style="--leg-color: #4A5DB0;">
+          <div class="leg-number" aria-hidden="true">03</div>
+          <div class="leg-runner" aria-hidden="true">🏃</div>
+          <div class="leg-distance">8<span class="unit"> mi</span></div>
+          <div class="leg-label">Leg Three — The Grind</div>
+          <div class="pace-bar-wrap" aria-hidden="true">
+            <div class="pace-bar" data-width="67%" style="background: linear-gradient(to right, #4A5DB0, #7B8FD4)"></div>
+          </div>
+          <p class="leg-desc">
+            The toughest stretch — rolling hills, urban parkland, and the
+            satisfaction of knowing the finish line is coming into view.
+          </p>
+        </article>
+
+        <article class="leg-card" style="--leg-color: #2ECC71;">
+          <div class="leg-number" aria-hidden="true">04</div>
+          <div class="leg-runner" aria-hidden="true">🏃‍♀️</div>
+          <div class="leg-distance">5.2<span class="unit"> mi</span></div>
+          <div class="leg-label">Leg Four — The Closer</div>
+          <div class="pace-bar-wrap" aria-hidden="true">
+            <div class="pace-bar" data-width="43%" style="background: linear-gradient(to right, #2ECC71, #58D98A)"></div>
+          </div>
+          <p class="leg-desc">
+            Bring the team home. The final leg carries the baton into the
+            finish city with the crowd roaring and medals waiting.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="leg-total" aria-label="Total distance">
+        <div class="leg-total-num">26.2 <span style="font-size:var(--text-3xl);color:rgba(255,255,255,0.5)">miles</span></div>
+        <div class="leg-total-label">Total marathon distance — split four ways, run as one.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CITIES
+       ============================================================ -->
+  <section class="section cities" id="cities">
+    <div class="container">
+      <header class="section-header">
+        <span class="label section-eyebrow">The Route</span>
+        <h2 class="display-section section-title">Three Cities, One Day</h2>
+        <p class="section-subtitle">
+          Team Marathon spans three vibrant cities. Start, connect, and finish in
+          locations chosen for their stunning race routes and incredible atmosphere.
+        </p>
+      </header>
+
+      <div class="city-grid">
+
+        <article class="city-card">
+          <div class="city-card-image" style="background: linear-gradient(135deg,#1E2761,#2D3A8C);">
+            <span aria-hidden="true" style="font-size:5rem;z-index:1;position:relative;">🌆</span>
+            <span class="city-badge">Start City</span>
+          </div>
+          <div class="city-card-body">
+            <h3 class="city-name">City One</h3>
+            <div class="city-role">Race Start · Legs 1–2</div>
+            <p class="city-desc">
+              The opening chapter. Wide boulevards, a buzzing race village, and
+              the electric energy of thousands of runners and supporters at the gun.
+            </p>
+          </div>
+        </article>
+
+        <article class="city-card">
+          <div class="city-card-image" style="background: linear-gradient(135deg,#7B341E,#C44B00);">
+            <span aria-hidden="true" style="font-size:5rem;z-index:1;position:relative;">🌉</span>
+            <span class="city-badge">Transit City</span>
+          </div>
+          <div class="city-card-body">
+            <h3 class="city-name">City Two</h3>
+            <div class="city-role">Baton Exchange · Legs 2–3</div>
+            <p class="city-desc">
+              The heart of the relay. Spectators line the handover zone in the
+              city centre, cheering every baton exchange as the race unfolds.
+            </p>
+          </div>
+        </article>
+
+        <article class="city-card">
+          <div class="city-card-image" style="background: linear-gradient(135deg,#145A32,#1E8449);">
+            <span aria-hidden="true" style="font-size:5rem;z-index:1;position:relative;">🏁</span>
+            <span class="city-badge">Finish City</span>
+          </div>
+          <div class="city-card-body">
+            <h3 class="city-name">City Three</h3>
+            <div class="city-role">Race Finish · Leg 4</div>
+            <p class="city-desc">
+              The grand finale. A purpose-built finish festival, medal ceremony,
+              and celebration zone waiting for every team that crosses together.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RACE DAY TIMELINE
+       ============================================================ -->
+  <section class="section timeline" id="race-day">
+    <div class="container">
+      <header class="section-header">
+        <span class="label section-eyebrow">May 2027</span>
+        <h2 class="display-section section-title">Race Day</h2>
+        <p class="section-subtitle">
+          One day. Four runners. Three cities. Here's how the day unfolds.
+        </p>
+      </header>
+
+      <div class="timeline-track">
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true">🌅</div>
+          <div class="timeline-content">
+            <div class="timeline-time">06:00</div>
+            <h3 class="timeline-title">Race Village Opens</h3>
+            <p class="timeline-desc">
+              The race village opens in City One. Teams collect bibs, warm up, and
+              soak up the atmosphere before the start gun.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true">🔫</div>
+          <div class="timeline-content">
+            <div class="timeline-time">08:00</div>
+            <h3 class="timeline-title">Start Gun — Leg 1</h3>
+            <p class="timeline-desc">
+              Runner 1 is off. The relay marathon begins as thousands of runners
+              pour through the start arch in City One.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true">🤝</div>
+          <div class="timeline-content">
+            <div class="timeline-time">~09:30</div>
+            <h3 class="timeline-title">First Exchange — Legs 1 → 2</h3>
+            <p class="timeline-desc">
+              Runner 1 completes 6 miles and passes the baton to Runner 2 in
+              the dedicated exchange zone near the city boundary.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true">🌆</div>
+          <div class="timeline-content">
+            <div class="timeline-time">~11:30</div>
+            <h3 class="timeline-title">City Two Exchange — Legs 2 → 3</h3>
+            <p class="timeline-desc">
+              Runner 2 arrives in City Two after 7 miles. Handover to Runner 3
+              in the festival exchange zone in the city centre.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true">🏃</div>
+          <div class="timeline-content">
+            <div class="timeline-time">~14:00</div>
+            <h3 class="timeline-title">Final Exchange — Legs 3 → 4</h3>
+            <p class="timeline-desc">
+              Runner 3 completes the toughest leg. The baton passes to Runner 4
+              for the final stretch into City Three.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true">🏅</div>
+          <div class="timeline-content">
+            <div class="timeline-time">~16:00</div>
+            <h3 class="timeline-title">Finish Line — All Four Runners</h3>
+            <p class="timeline-desc">
+              Runner 4 crosses the line in City Three — and all four runners
+              reunite on the finish line for the medal ceremony. 26.2 miles done.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       REGISTER
+       ============================================================ -->
+  <section class="register" id="register" aria-labelledby="register-heading">
+    <div class="register-inner">
+      <h2 class="register-title" id="register-heading">
+        Ready to<br />Run?
+      </h2>
+      <p class="register-sub">
+        Registration opens soon. Drop your email and we'll let you know the moment
+        team spots go live — plus early-bird pricing for founding teams.
+      </p>
+
+      <form class="register-form" id="register-form" novalidate>
+        <label for="register-email" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="register-email"
+          name="email"
+          class="register-input"
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" class="btn btn-dark">Notify Me</button>
+      </form>
+
+      <p id="register-msg" hidden></p>
+
+      <p style="margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.5);">
+        No spam. Unsubscribe any time. We'll only contact you about Team Marathon.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="/" class="nav-logo" aria-label="Team Marathon home">
+            <div class="nav-logo-mark" aria-hidden="true">TM</div>
+            <span class="nav-logo-text">Team Marathon</span>
+          </a>
+          <p>
+            The relay marathon where four runners split 26.2 miles across
+            three cities in one incredible day. May 2027.
+          </p>
+          <div class="social-links mt-lg">
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Twitter / X">🐦</a>
+            <a href="#" class="social-link" aria-label="Facebook">📘</a>
+            <a href="#" class="social-link" aria-label="Strava">🟠</a>
+          </div>
+        </div>
+
+        <nav aria-label="Event links">
+          <h3 class="footer-col-title">Event</h3>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#legs">The Legs</a></li>
+            <li><a href="#cities">Cities</a></li>
+            <li><a href="#race-day">Race Day</a></li>
+            <li><a href="#register">Register</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Brand links">
+          <h3 class="footer-col-title">Brand</h3>
+          <ul class="footer-links">
+            <li><a href="brand/">Brand Guidelines</a></li>
+            <li><a href="social/">Social Templates</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Information links">
+          <h3 class="footer-col-title">Info</h3>
+          <ul class="footer-links">
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Accessibility</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2027 Team Marathon. All rights reserved.
+        </p>
+        <p class="footer-tagline">Split the Miles, Share the Win.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
