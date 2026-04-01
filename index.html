@@ -10,7 +10,7 @@
   <meta property="og:type"        content="website" />
   <meta property="og:title"       content="Team Marathon — Split the Miles, Share the Win." />
   <meta property="og:description" content="The relay marathon where four runners split 26.2 miles. Three cities, one day, May 2027." />
-  <meta property="og:image"       content="social/og-image.png" />
+  <meta property="og:image"       content="social/og-image.svg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
@@ -23,6 +23,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- JSON-LD Structured Data — Event -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    "name": "Team Marathon 2027",
+    "description": "The relay marathon where four runners split 26.2 miles across three cities in one day.",
+    "url": "https://teammarathon.run/",
+    "startDate": "2027-05-01T06:00:00Z",
+    "endDate": "2027-05-01T18:00:00Z",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "sport": "Running",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Team Marathon"
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "Team Entry",
+      "availability": "https://schema.org/PreOrder",
+      "url": "https://teammarathon.run/#register"
+    },
+    "keywords": "relay marathon, team running, charity run, relay race, running event 2027"
+  }
+  </script>
 
   <style>
     /* Page-specific tweaks */
@@ -142,6 +169,53 @@
       </div>
     </div>
   </header>
+
+  <!-- ============================================================
+       BENEFITS STRIP
+       ============================================================ -->
+  <section class="benefits" aria-label="Why Team Marathon">
+    <div class="container">
+      <div class="benefits-grid">
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">🏃‍♀️</span>
+          <h3 class="benefit-title">Any Ability</h3>
+          <p class="benefit-desc">
+            Legs range from 5 to 9 miles. Whether you're a sub-3 marathoner
+            or a weekend jogger, there's a leg for you.
+          </p>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">🤝</span>
+          <h3 class="benefit-title">Team Effort</h3>
+          <p class="benefit-desc">
+            Four runners, one team. The finish line is a shared moment —
+            no solo suffering, just collective triumph.
+          </p>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">🌆</span>
+          <h3 class="benefit-title">Three Venues</h3>
+          <p class="benefit-desc">
+            Start in one city, hand off in another, finish in a third.
+            It's one relay but three unforgettable atmospheres.
+          </p>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">🏅</span>
+          <h3 class="benefit-title">Every Finisher Medals</h3>
+          <p class="benefit-desc">
+            All four runners receive a finisher medal and a team certificate.
+            Run your leg, own the whole race.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================
        HOW IT WORKS
@@ -439,6 +513,162 @@
   </section>
 
   <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-heading">
+    <div class="container">
+      <header class="section-header">
+        <span class="label section-eyebrow">Got Questions?</span>
+        <h2 class="display-section section-title" id="faq-heading">Frequently Asked</h2>
+        <p class="section-subtitle">
+          Everything you need to know before you lace up and commit.
+        </p>
+      </header>
+
+      <div class="faq-list" role="list">
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-1-body">
+            What is Team Marathon?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-1-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Team Marathon is a relay-format marathon where a team of four runners shares the
+                26.2-mile distance across three cities in a single day. Each runner completes one
+                leg and passes a baton to their team-mate at a designated handover zone.
+                It's a full marathon — just split four ways.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-2-body">
+            Do all four runners need to be experienced?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-2-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Not at all. Legs range from 5.2 miles to 8 miles, so teams can allocate the shorter
+                legs to less experienced runners and the longer, hillier legs to stronger runners.
+                There is no minimum pace requirement — every team that completes all four legs is
+                a finisher.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-3-body">
+            How does the baton handover work?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-3-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Each team receives an official Team Marathon baton at registration. Incoming runners
+                hand the baton to the next runner inside a clearly marked exchange zone — marshals
+                and timing mats record every handover. Missing the exchange zone results in a
+                time penalty rather than disqualification, so don't panic!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-4-body">
+            Does my whole team need to travel between cities?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-4-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                No. Only the runner completing each leg needs to be at that location.
+                Supporters and non-running team-mates are welcome to travel between cities to
+                cheer, but there is no obligation. Each exchange zone has designated areas for
+                supporters and, in partnership with local transport providers, shuttle buses
+                between cities will be available on race day.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-5-body">
+            What happens if one of our runners drops out?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-5-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Teams may substitute a runner up to 48 hours before race day by notifying race
+                HQ via the entry portal. On the day, if a runner is unable to start their leg,
+                another team member or registered substitute may complete it — the team will be
+                moved to the "modified team" category and still receive finisher medals.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-6-body">
+            When does registration open and what does it cost?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-6-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Full registration opens in autumn 2026. Early-bird interest registrations receive
+                priority access and a discounted entry fee. <a href="#register">Drop your email above</a>
+                to be first in the queue. Entry is priced per team — each individual runner's share
+                will be significantly less than a solo marathon entry.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-7-body">
+            Is there a fundraising or charity component?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-7-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Fundraising is encouraged but entirely optional. Teams can link a charity
+                fundraising page to their team entry. Race HQ will promote featured charity
+                partners and their team fund-raisers across official event communications.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faq-8-body">
+            What's included in the entry package?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body" id="faq-8-body" role="region">
+            <div class="faq-body-inner">
+              <p class="faq-answer">
+                Every team entry includes: official race bibs for all four runners, a Team Marathon
+                baton, chip timing on every leg, finisher medals for all four runners, a team
+                finisher certificate, access to the finish-city festival, and baggage storage at
+                each city start zone. Technical race t-shirts are available as an optional add-on
+                at checkout.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        REGISTER
        ============================================================ -->
   <section class="register" id="register" aria-labelledby="register-heading">
@@ -505,6 +735,7 @@
             <li><a href="#cities">Cities</a></li>
             <li><a href="#race-day">Race Day</a></li>
             <li><a href="#register">Register</a></li>
+            <li><a href="#faq">FAQs</a></li>
           </ul>
         </nav>
 
@@ -519,7 +750,7 @@
         <nav aria-label="Information links">
           <h3 class="footer-col-title">Info</h3>
           <ul class="footer-links">
-            <li><a href="#">FAQs</a></li>
+            <li><a href="#faq">FAQs</a></li>
             <li><a href="#">Accessibility</a></li>
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Contact</a></li>
